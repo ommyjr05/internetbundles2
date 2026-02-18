@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ommy Internet Bundles</title>
+<style>
+  /* Reset */
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Arial', sans-serif; }
+
+  /* Body background */
+  body { 
+    background: url('https://images.unsplash.com/photo-1523475496153-3d6ccf3f3f2f?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+    background-size: cover;
+    color: #333; 
+  }
+
+  /* Overlay for readability */
+  body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.85);
+      z-index: -1;
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+  }
+  .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+  .hero p { font-size: 1.2rem; margin-bottom: 20px; }
+
+  /* Bundles Cards */
+  .cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 40px auto;
+    gap: 20px;
+    max-width: 1000px;
+  }
+  .card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    width: 250px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+    padding: 20px;
+  }
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+  }
+  .card img { width: 80px; margin-bottom: 15px; }
+  .card h3 { margin-bottom: 10px; color: #2575fc; }
+  .card p { margin-bottom: 10px; font-weight: bold; }
+
+  /* Form Section */
+  .bundle-section {
+    max-width: 500px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: left;
+  }
+  .bundle-section h2 { text-align: center; margin-bottom: 20px; color: #2575fc; }
+  .bundle-section label { display: block; margin-top: 15px; font-weight: bold; }
+  .bundle-section select, .bundle-section input { width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #ccc; }
+  .bundle-section button { width: 100%; margin-top: 20px; padding: 12px; border: none; border-radius: 10px; background-color: #2575fc; color: white; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+  .bundle-section button:hover { background-color: #6a11cb; }
+
+  /* Confirmation & Receipt */
+  .confirmation, .receipt { margin-top: 20px; padding: 15px; border-radius: 10px; background: rgba(236,240,241,0.95); }
+  .confirmation { text-align: center; font-weight: bold; }
+  .receipt h3 { text-align: center; color: #2575fc; margin-bottom: 10px; }
+  .print-btn { background-color: #27ae60; margin-top: 10px; color: white; width: 100%; padding: 10px; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+  .print-btn:hover { background-color: #2ecc71; }
+
+  /* Responsive */
+  @media (max-width: 768px) { .cards-container { flex-direction: column; align-items: center; } }
+</style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>Ommy Internet Bundles</h1>
+  <p>Chagua, Nunua, na Furahia Bando lako Mtandaoni kwa Haraka!</p>
+</section>
+
+<!-- Bundles Cards -->
+<section class="cards-container">
+  <div class="card">
+    <img src="https://img.icons8.com/color/96/wifi.png" alt="1GB">
+    <h3>1GB Bundle</h3>
+    <p>Price: 1000 TZS</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/color/96/wifi.png" alt="2GB">
+    <h3>2GB Bundle</h3>
+    <p>Price: 2000 TZS</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/color/96/wifi.png" alt="5GB">
+    <h3>5GB Bundle</h3>
+    <p>Price: 5000 TZS</p>
+  </div>
+</section>
+
+<!-- Form Section -->
+<div class="bundle-section">
+  <h2>Nunua Bando Yako</h2>
+  <form id="bundleForm">
+    <label for="network">Chagua Mtandao:</label>
+    <select id="network">
+      <option value="Vodacom">Vodacom</option>
+      <option value="Airtel">Airtel</option>
+      <option value="Tigo">Tigo</option>
+    </select>
+
+    <label for="bundle">Kiasi cha Bando:</label>
+    <select id="bundle">
+      <option value="1GB - 1000">1GB - 1000 TZS</option>
+      <option value="2GB - 2000">2GB - 2000 TZS</option>
+      <option value="5GB - 5000">5GB - 5000 TZS</option>
+    </select>
+
+    <label for="phone">Namba ya Simu:</label>
+    <input type="text" id="phone" placeholder="07XXXXXXXX">
+
+    <button type="submit">Nunua</button>
+  </form>
+
+  <div id="confirmation" class="confirmation"></div>
+  <div id="receipt" class="receipt" style="display:none;"></div>
+  <button id="printReceipt" class="print-btn" style="display:none;">Print Receipt</button>
+</div>
+
+<script>
+document.getElementById("bundleForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let network = document.getElementById("network").value;
+    let bundle = document.getElementById("bundle").value;
+    let phone = document.getElementById("phone").value;
+
+    // Validation
+    let phoneRegex = /^07\d{8}$/;
+    if(!phoneRegex.test(phone)){
+        document.getElementById("confirmation").style.color = "red";
+        document.getElementById("confirmation").innerText = "Tafadhali ingiza namba sahihi ya simu (07XXXXXXXX)";
+        document.getElementById("receipt").style.display = "none";
+        document.getElementById("printReceipt").style.display = "none";
+        return;
+    }
+
+    // Confirmation
+    document.getElementById("confirmation").style.color = "green";
+    document.getElementById("confirmation").innerText = `Umenunua ${bundle} kwa ${network} kwenda namba ${phone}`;
+
+    // Receipt
+    let date = new Date();
+    let receiptHTML = `
+        <h3>Ommy Internet Bundles - Receipt</h3>
+        <p><strong>Phone Number:</strong> ${phone}</p>
+        <p><strong>Network:</strong> ${network}</p>
+        <p><strong>Bundle:</strong> ${bundle}</p>
+        <p><strong>Date:</strong> ${date.toLocaleDateString()}</p>
+        <p><strong>Time:</strong> ${date.toLocaleTimeString()}</p>
+    `;
+    let receiptDiv = document.getElementById("receipt");
+    receiptDiv.innerHTML = receiptHTML;
+    receiptDiv.style.display = "block";
+
+    // Show print button
+    document.getElementById("printReceipt").style.display = "inline-block";
+
+    // Reset form
+    document.getElementById("bundleForm").reset();
+});
+
+// Print receipt
+document.getElementById("printReceipt").addEventListener("click", function(){
+    let receiptContent = document.getElementById("receipt").innerHTML;
+    let originalContent = document.body.innerHTML;
+
+    document.body.innerHTML = receiptContent;
+    window.print();
+    document.body.innerHTML = originalContent;
+    location.reload();
+});
+</script>
+
+</body>
+</html>
